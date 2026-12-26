@@ -157,11 +157,8 @@ Road-Safety/
 
 ---
 
-## 9. Demo, Code & Team
+## 9. Team
 
-- **Demo Video:** https://youtu.be/J3cxC7zBoOA
-- **Repository:** https://github.com/ambulj/Road-Safety
-- **Original Prototype:** https://github.com/ambulj/roads
 - **Team RoadSaathi:** Computer Vision (YOLOv8) · Edge Systems (RK3588 & GPS) · Backend & GIS (FastAPI, PostGIS, Clustering) · Dashboard (React & MapLibre)
 
 ---
