@@ -398,7 +398,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const hasAccessToRoute = useCallback((route: string): boolean => {
     const r = route.replace(/^#\/?/, '').trim();
-    if (r === '' || r === 'command') return true;
+    if (r === '' || r === 'command' || r === 'rider-safety') return true;
     return meta.allowedRoutes.includes(r);
   }, [meta]);
 

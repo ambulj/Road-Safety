@@ -49,6 +49,16 @@ Local buffer for weak network           Re-verification logic               Evid
 - **Edge NPU & Telematics (`edge/`):** Zero-copy RK3588 C++ RKNN2 pipeline with x86/Windows mock fallback, INT8 ONNX plate OCR (<150MB VRAM), AIS-140 / NMEA GPS parser with 200ms IMU impact time-lock, and 50MB JSONL offline ring buffer with depot Wi-Fi burst sync.
 - **Privacy by Design:** Face and routine plate blurring plus salted SHA-256 pseudonymization to support **DPDP Act 2023** obligations.
 - **Strict Domain Separation:** Civil pavement work orders (`DBDistressCluster`) are cleanly separated from traffic safety incidents (`DBTrafficIncident`), with SHA-256 tamper-evident evidence (`/api/evidence`).
+- **v3.1 Theme-Deepening Capabilities (`Protecting Two-Wheeler Riders & Pedestrians`):**
+  - Dedicated **Rider & Pedestrian Safety** console (`/rider-safety`, shortcut `6`) backed by `/api/v31/*`.
+  - Separate **Rider Balance Risk (0–100)** score weighted for pothole depth, waterlogging, cracking, night hours, rain, and school-zone proximity.
+  - Strict **≥3 independent bus passes** Work Order dispatch gate (admin override only, role-checked).
+  - **Proof of Repair** state machine: `OPEN → DISPATCHED → CLAIMED_REPAIRED → REPASS_CHECK → VERIFIED_CLOSED` (or `REOPENED` if the hazard persists).
+  - **Hard-Negative Triage:** Suspected false positives (`shadow`, `puddle`, `tar_patch`, `manhole`, `blocked_view`) are flagged as `NEEDS_REVIEW` instead of silently dropped.
+  - **DPDP-Compliant Behaviour Change Scorecards:** Aggregate corridor-level helmet %, night headlight %, and crossing yield % for the 18–45 commuter cohort — zero individual rider tracking, 30-day raw-spool auto-purge note.
+  - **Weekly Verified-Hazard Reports:** One-click CSV download (`/api/v31/reports/weekly.csv`) and printable HTML/PDF view (`/api/v31/reports/weekly.html`).
+  - **Model Evaluation CLI & Edge Toggle:** `backend/scripts/evaluate_models.py` (JSON + Markdown reports with day/night/rain splits) and `edge/v31_config.py`.
+  - **Month 1 Capture Tagging:** Night / Monsoon / School Zone dataset tags inside Mobile Dashcam view.
 - **Prioritization Formula:**
   $$\text{RPI}_{\text{dynamic}} = \min\left(100,\; \text{RPI}_{\text{base}} \times M_{\text{weather}} \times M_{\text{traffic}} \times M_{\text{deterioration}}\right)$$
 

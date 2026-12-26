@@ -9,6 +9,7 @@ import {
   ChevronRight,
   X,
   Cpu,
+  ShieldCheck,
 } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
 import { useAuth } from "../../context/AuthContext";
@@ -93,6 +94,14 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
       route: "memory",
       badge: "MoHUA",
       badgeVariant: "zinc",
+    },
+    {
+      id: "rider-safety",
+      label: t("nav.riderSafety", "Rider & Pedestrian Safety"),
+      icon: ShieldCheck,
+      route: "rider-safety",
+      badge: "v3.1",
+      badgeVariant: "emerald",
     },
   ];
 

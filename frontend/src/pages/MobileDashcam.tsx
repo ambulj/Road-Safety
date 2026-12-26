@@ -155,6 +155,11 @@ export const MobileDashcam: React.FC<MobileDashcamProps> = ({
 
   const [activeChannelId, setActiveChannelId] = useState<CameraPosition>('front');
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [captureTags, setCaptureTags] = useState<Record<'night' | 'monsoon' | 'school_zone', boolean>>({
+    night: false,
+    monsoon: false,
+    school_zone: false,
+  });
   const [showAiBoxes, setShowAiBoxes] = useState<boolean>(true);
   const [showPrivacyBlur, setShowPrivacyBlur] = useState<boolean>(true);
   
@@ -516,6 +521,26 @@ export const MobileDashcam: React.FC<MobileDashcamProps> = ({
 
         {/* Quick Action Buttons */}
         <div className="flex items-center gap-2">
+          <div className="hidden xl:flex items-center gap-1 pr-1 border-r border-slate-200 dark:border-slate-700">
+            {([
+              { key: 'night', label: 'Night' },
+              { key: 'monsoon', label: 'Monsoon' },
+              { key: 'school_zone', label: 'School Zone' },
+            ] as const).map((tag) => (
+              <button
+                key={tag.key}
+                onClick={() => setCaptureTags((prev) => ({ ...prev, [tag.key]: !prev[tag.key] }))}
+                className={`px-2 py-1 rounded-lg text-[10px] font-semibold border transition cursor-pointer ${
+                  captureTags[tag.key]
+                    ? 'bg-orange-600 border-orange-500 text-white'
+                    : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                }`}
+                title="Tag capture for Month 1 evaluation dataset"
+              >
+                {tag.label}
+              </button>
+            ))}
+          </div>
           <button
             onClick={toggleDeviceCamera}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer flex items-center gap-1.5 ${

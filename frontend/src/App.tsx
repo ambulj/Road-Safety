@@ -12,6 +12,7 @@ const FleetNodes   = React.lazy(() => import("./pages/FleetNodes").then(m => ({ 
 const MobileDashcam = React.lazy(() => import("./pages/MobileDashcam").then(m => ({ default: m.MobileDashcam })));
 const RoadMemory   = React.lazy(() => import("./pages/RoadMemory").then(m => ({ default: m.RoadMemory })));
 const IncidentList = React.lazy(() => import("./pages/IncidentList").then(m => ({ default: m.IncidentList })));
+const RiderPedestrianSafety = React.lazy(() => import("./pages/RiderPedestrianSafety").then(m => ({ default: m.RiderPedestrianSafety })));
 import { RPIFormulaModal } from "./components/modals/RPIFormulaModal";
 import { BriefModal } from "./components/modals/BriefModal";
 import { CommandPalette } from "./components/modals/CommandPalette";
@@ -32,16 +33,17 @@ import { useTheme } from "./context/ThemeContext";
 import { useToast } from "./context/ToastContext";
 import { useAuth } from "./context/AuthContext";
 
-const VALID_ROUTES = ["command", "work-orders", "analytics", "fleet", "memory", "incidents", "capture"] as const;
+const VALID_ROUTES = ["command", "work-orders", "analytics", "fleet", "memory", "rider-safety", "incidents", "capture"] as const;
 type AppRoute = typeof VALID_ROUTES[number];
 
-// Keyboard shortcut map: digit key → 5 primary workspaces
+// Keyboard shortcut map: digit key → primary workspaces
 const ROUTE_SHORTCUTS: Record<string, AppRoute> = {
   "1": "command",
   "2": "work-orders",
   "3": "analytics",
   "4": "fleet",
   "5": "memory",
+  "6": "rider-safety",
 };
 
 const PageSkeletonLoader: React.FC = () => (
@@ -463,6 +465,7 @@ export const App: React.FC = () => {
 
             )}
             {currentRoute === "memory" && hasAccessToRoute("memory") && <RoadMemory />}
+            {currentRoute === "rider-safety" && hasAccessToRoute("rider-safety") && <RiderPedestrianSafety />}
             {currentRoute === "incidents" && hasAccessToRoute("incidents") && (
               <IncidentList
                 incidents={incidents}

@@ -11,7 +11,7 @@ from fastapi import APIRouter
 from app.api.endpoints import (
     telemetry, clusters, work_orders, fleet, analytics, incidents,
     models, streams, auth, traffic, dispatch, simulation, learning, road_memory, city_brain, privacy, evidence,
-    pedestrian, contractors, copilot
+    pedestrian, contractors, copilot, rider_safety
 )
 from app.api import websockets
 
@@ -124,4 +124,9 @@ api_router.include_router(
     simulation.router, 
     prefix="/simulation", 
     tags=["[Tier 2 Central] Synthetic Data Generation & Lifecycle Simulator"]
+)
+api_router.include_router(
+    rider_safety.router,
+    prefix="/v31",
+    tags=["[v3.1 Theme] Rider & Pedestrian Safety, Proof of Repair & Pilot KPIs"]
 )

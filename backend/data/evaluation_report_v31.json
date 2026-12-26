@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-12-26T10:20:16Z",
+  "status": "BASELINE_TEMPLATE_READY",
+  "note": "Team-reported baseline metrics loaded. Pass --predictions <csv> with columns (ground_truth,predicted,condition,fp_category) to evaluate Month 1 route footage.",
+  "models": [
+    {
+      "model": "Pothole detector (team-reported, 26k+ images)",
+      "precision": 0.94,
+      "recall": null,
+      "map50": null
+    },
+    {
+      "model": "Zebra crossing detector",
+      "precision": 0.98,
+      "recall": 0.99,
+      "map50": 0.99
+    }
+  ],
+  "splits": {
+    "day": {
+      "precision": 0.95,
+      "recall": null,
+      "map50": null,
+      "samples": 0
+    },
+    "night": {
+      "precision": null,
+      "recall": null,
+      "map50": null,
+      "samples": 0
+    },
+    "rain_monsoon": {
+      "precision": null,
+      "recall": null,
+      "map50": null,
+      "samples": 0
+    }
+  },
+  "false_positive_categories": [
+    "shadow",
+    "puddle",
+    "tar_patch",
+    "manhole",
+    "blocked_view"
+  ]
+}
