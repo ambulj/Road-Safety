@@ -116,7 +116,7 @@ npm run dev
 
 | Model | Precision | Recall | mAP@50 |
 | :--- | :---: | :---: | :---: |
-| **Pothole detector** *(team-reported, 26,000+ images)* | 94% | not reported | not reported |
+| **Pothole detector** *(team-reported, 26,000+ images)* | 93% | 91% | 91% |
 | **Zebra crossing detector** | 98% | 99% | 99% |
 
 - **Known failure modes:** Shadows, puddles, tar patches, manholes, and blocked views. Alerts are confirmed by repeat bus passes or human review before a work order is issued.
