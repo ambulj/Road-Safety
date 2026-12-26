@@ -137,8 +137,6 @@ npm run dev
 | Months 3–4 | Live pilot with road team | Time to verified repair |
 | Month 5+ | District rollout if targets hold | Agency sign-off |
 
-See [docs/PITCH_SUMMARY.md](docs/PITCH_SUMMARY.md) for the full 10-slide presentation breakdown and [.planning/ROADMAP.md](.planning/ROADMAP.md) for project planning.
-
 ---
 
 ## 8. Repository Structure
@@ -148,8 +146,6 @@ Road-Safety/
 ├── backend/              # FastAPI API, spatial clustering, dual SQLite/PostGIS storage, tests
 ├── edge/                 # RK3588 C++ RKNN2 pipeline, INT8 ANPR, AIS-140 parser, ring buffer
 ├── frontend/             # React 18 + TypeScript + Vite + MapLibre GL dashboard
-├── docs/                 # Pitch summary & presentation reference
-├── .planning/            # GSD project definition, requirements, roadmap, state
 ├── docker-compose.yml    # Containerized deployment stack
 ├── run_roadsaathi.bat    # One-click Windows CMD launcher
 └── run_roadsaathi.ps1    # One-click Windows PowerShell launcher
